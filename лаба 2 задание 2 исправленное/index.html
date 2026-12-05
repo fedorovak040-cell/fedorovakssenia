@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Задание 2 — адаптивный макет (вариант 1)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="controls">
+    <a href="#" id="res320">320px</a>
+    <a href="#" id="res768">768px</a>
+    <a href="#" id="res1200" class="active">1200px</a>
+  </div>
+
+  <div class="page">
+    <form class="side" action="" method="get">
+      <div class="title">Сетка:</div>
+      <div class="field"><input type="checkbox" id="grid-toggle"></div>
+    </form>
+
+    <div class="stage">
+  <div class="layout" id="layout">
+
+    <!-- Блок 1: 10, 11, 12 -->
+    <section class="row row-1">
+      <div class="block b10">#CD5C5C</div>
+      <div class="block b11">#DC143C</div>
+      <div class="block b12">#8B0000</div>
+    </section>
+
+    <!-- Блок 2: 20, 21, 22 -->
+    <section class="row row-2">
+      <div class="block b20">#FFC0CB</div>
+      <div class="block b21">#FF69B4</div>
+      <div class="block b22">#C71585</div>
+    </section>
+
+    <!-- Блок 3: 30 – 37 -->
+    <section class="row row-3">
+      <div class="r3-main">
+        <div class="r3-top">
+          <div class="block b31">#00FF00</div>
+          <div class="r3-pair">
+            <div class="block b32">#32CD32</div>
+            <div class="block b33">#00FA9A</div>
+          </div>
+        </div>
+        <div class="r3-bottom">
+          <div class="block b34">#2E8B57</div>
+          <div class="block b35">#006400</div>
+          <div class="block b36">#9ACD32</div>
+          <div class="block b37">#808000</div>
+        </div>
+      </div>
+      <div class="block b30">#ADFF2F</div>
+    </section>
+
+    <!-- Блок 4: 50, 51 -->
+    <section class="row row-4">
+      <div class="block b50">#FFA07A</div>
+      <div class="block b51">#FF4500</div>
+    </section>
+
+    <!-- Блок 5: 60 – 64 -->
+    <section class="row row-5">
+      <div class="block b60">#BC8F8F</div>
+      <div class="r5-mid">
+        <div class="block b61">#F4A460</div>
+        <div class="r5-sub">
+          <div class="block b63">#8B4513</div>
+          <div class="block b64">#A52A2A</div>
+        </div>
+      </div>
+      <div class="block b62">#D2691E</div>
+    </section>
+
+    <div class="grid" id="grid"></div>
+  </div>
+    </div>
+  </div>
+
+  <script>
+    var layout = document.getElementById('layout');
+    var grid = document.getElementById('grid');
+    var toggle = document.getElementById('grid-toggle');
+    // ширина макета для каждой кнопки (как у холста препода: 360 / 768 / 1200)
+    var widths = { 320: 360, 768: 768, 1200: 1200 };
+
+    function buildGrid() {
+      var rows = Math.round(layout.offsetHeight / 150);
+      var html = '';
+      for (var i = 0; i < rows * 12; i++) html += '<div></div>';
+      grid.innerHTML = html;
+    }
+
+    function setResolution(res) {
+      layout.style.width = widths[res] + 'px';
+      [320, 768, 1200].forEach(function (r) {
+        document.getElementById('res' + r).className = (r === res) ? 'active' : '';
+      });
+      buildGrid();
+    }
+
+    [320, 768, 1200].forEach(function (r) {
+      document.getElementById('res' + r).onclick = function () {
+        setResolution(r);
+        return false;
+      };
+    });
+
+    toggle.onchange = function () {
+      grid.className = toggle.checked ? 'grid active' : 'grid';
+    };
+
+    setResolution(1200);
+  </script>
+</body>
+</html>

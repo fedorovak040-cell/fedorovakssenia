@@ -1,0 +1,251 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #fff;
+  font-family: Arial, sans-serif;
+}
+
+/* ---------- Панель управления (как у препода) ---------- */
+.controls {
+  display: flex;
+  margin: 20px;
+}
+
+.controls a {
+  display: block;
+  margin-right: 20px;
+  padding: 0 19px;
+  line-height: 36px;
+  background: #1FEFA1;
+  color: #C526E8;
+  text-decoration: none;
+}
+
+.controls a.active {
+  background: #f00;
+  color: #fff;
+}
+
+.page {
+  display: flex;
+  align-items: flex-start;
+}
+
+.side {
+  display: flex;
+  flex: none;
+  width: 180px;
+  margin: 0;
+  padding: 0;
+}
+
+.side .title {
+  width: 90px;
+  padding: 15px;
+  text-align: right;
+}
+
+.side .field {
+  width: 30px;
+  padding: 15px;
+}
+
+.stage {
+  flex: none;
+}
+
+/* ---------- Сетка ---------- */
+.grid {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  pointer-events: none;
+}
+
+.grid.active {
+  display: flex;
+}
+
+.grid div {
+  flex: none;
+  width: 8.3333333%;
+  height: 150px;
+  border: 1px solid #fff;
+}
+
+/* Сетка: 12 колонок, высота одной ячейки — 150px */
+.layout {
+  position: relative;
+  width: 1200px;
+  background: #000;
+  container-type: inline-size;
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+}
+
+/* Блок: цветная область с чёрным отступом 15px со всех сторон */
+.block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  height: 150px;
+  border: 15px solid #000;
+  color: #fff;
+  font-size: 16px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ---------- Цвета ---------- */
+.b10 { background: #CD5C5C; }
+.b11 { background: #DC143C; }
+.b12 { background: #8B0000; }
+.b13 { background: #FF0000; }
+.b20 { background: #FFC0CB; }
+.b21 { background: #FF69B4; }
+.b22 { background: #C71585; }
+.b30 { background: #ADFF2F; }
+.b31 { background: #00FF00; }
+.b32 { background: #32CD32; }
+.b33 { background: #00FA9A; }
+.b34 { background: #2E8B57; }
+.b35 { background: #006400; }
+.b36 { background: #9ACD32; }
+.b37 { background: #808000; }
+.b50 { background: #FFA07A; }
+.b51 { background: #FF4500; }
+.b60 { background: #BC8F8F; }
+.b61 { background: #F4A460; }
+.b62 { background: #D2691E; }
+.b63 { background: #8B4513; }
+.b64 { background: #A52A2A; }
+
+/* =========================================================
+   1200px (по умолчанию)
+   ========================================================= */
+
+/* Блок 1: 6 + 3 + 3 колонки */
+.b10 { width: 50%; }
+.b11 { width: 25%; }
+.b12 { width: 25%; }
+
+/* Блок 2: 12 / 4 + 8 колонок */
+.row-2 { flex-wrap: wrap; }
+.b20 { width: 100%; }
+.b21 { width: 33.3333%; }
+.b22 { width: 66.6667%; }
+
+/* Блок 3: слева 9 колонок (31, 32, 33, 34–37), справа 30 на 3 колонки */
+.r3-main { width: 75%; }
+.r3-top { display: flex; flex-wrap: wrap; }
+.r3-pair { display: flex; flex-direction: column; width: 25%; }
+.r3-pair .block { width: 100%; }
+.b31 { width: 75%; height: 300px; }
+.r3-bottom { display: flex; }
+.b34, .b35, .b36, .b37 { width: 25%; }
+.b30 { width: 25%; height: 450px; }
+
+/* Блок 4: 50 и 51 с пустыми колонками */
+.b50 { width: 16.6667%; margin-left: 8.3333%; }
+.b51 { width: 50%; margin-left: 16.6667%; }
+
+/* Блок 5: 60 | (61 сверху, 63+64 снизу) | 62 */
+.b60 { width: 25%; height: 300px; }
+.r5-mid { display: flex; flex-wrap: wrap; width: 50%; }
+.b61 { width: 100%; }
+.r5-sub { display: flex; width: 100%; }
+.r5-sub .block { width: 50%; }
+.b62 { width: 25%; height: 300px; }
+
+/* Лишние блоки на 1200px не нужны */
+.b13 { display: none; }
+
+/* =========================================================
+   768px
+   ========================================================= */
+@container (max-width: 1199px) {
+  .block { font-size: 14px; }
+
+  /* Блок 1: 8 + 2 + 2 колонки */
+  .b10 { width: 66.6667%; }
+  .b11 { width: 16.6667%; }
+  .b12 { width: 16.6667%; }
+
+  /* Блок 2: 12 / 6 + 6 */
+  .b21 { width: 50%; }
+  .b22 { width: 50%; }
+
+  /* Блок 3: 31 (6 из 9), справа 32 и 33; снизу 34, 35, 36 */
+  .b31 { width: 66.6667%; }
+  .r3-pair { width: 33.3333%; }
+  .b34, .b35, .b36 { width: 33.3333%; }
+  .b37 { display: none; }
+
+  /* Блок 4: 3 + 9 колонок */
+  .b50 { width: 25%; margin-left: 0; }
+  .b51 { width: 75%; margin-left: 0; }
+
+  /* Блок 5: 60 | 61 | (63 над 64) | 62 */
+  .r5-mid { flex-wrap: nowrap; }
+  .b61 { width: 50%; height: 300px; }
+  .r5-sub { flex-direction: column; width: 50%; }
+  .r5-sub .block { width: 100%; }
+}
+
+/* =========================================================
+   320px
+   ========================================================= */
+@container (max-width: 767px) {
+  .block { font-size: 12px; }
+
+  /* Блок 1: 10 + 2 колонки */
+  .b10 { width: 83.3333%; }
+  .b11 { display: none; }
+  .b12 { width: 16.6667%; }
+
+  /* Блок 2: три блока друг под другом (300 / 150 / 150) */
+  .b20 { height: 300px; }
+  .b21 { width: 100%; }
+  .b22 { width: 100%; }
+
+  /* Блок 3: 31 на всю ширину, ниже 32+33 и 34+35 */
+  .b30 { display: none; }
+  .r3-main { width: 100%; }
+  .b31 { width: 100%; }
+  .r3-pair { flex-direction: row; width: 100%; }
+  .r3-pair .block { width: 50%; }
+  .b34, .b35 { width: 50%; }
+  .b36, .b37 { display: none; }
+
+  /* Блок 4: 6 + 6 колонок */
+  .b50 { width: 50%; }
+  .b51 { width: 50%; }
+
+  /* Блок 5: 60+61 (по 300px), затем 62, 64, 63 (300px) друг под другом */
+  .row-5 { flex-wrap: wrap; }
+  .r5-mid,
+  .r5-sub { display: contents; }
+  .b60 { order: 1; width: 50%; height: 300px; }
+  .b61 { order: 2; width: 50%; height: 300px; }
+  .b62 { order: 3; width: 100%; height: 150px; }
+  .b64 { order: 4; width: 100%; }
+  .b63 { order: 5; width: 100%; height: 300px; }
+}
